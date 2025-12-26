@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 8.6 Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #00695c 0%, #26a69a 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        .content {
+            padding: 30px;
+        }
+        .intro {
+            background: #e0f2f1;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #00897b;
+            margin-bottom: 30px;
+        }
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #00695c;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #00695c;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #26a69a;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #26a69a;
+            box-shadow: 0 0 0 3px rgba(38, 166, 154, 0.1);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #00695c;
+        }
+        .standard-section h2 {
+            color: #00695c;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #26a69a;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #4db6ac;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #00695c;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid #4caf50;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Standards Alignment</h1>
+            <div class="subtitle">Lesson 8.6: Sharing Day 1</div>
+            <div class="lesson-info">Chapter 8: Looking Forward | Project Day | Student Presentations</div>
+        </header>
+
+        <div class="content">
+            <div class="intro">
+                <strong>Lesson Overview:</strong> Half the class presents their creative literary work developed through human-AI collaboration throughout the course. Each student shares a brief introduction to their work, reads or summarizes a selected excerpt, and offers one reflection on what they learned through the creative process. The focus is celebration and appreciation, not critique or evaluation. Classmates practice active listening and offer specific, positive responses using appreciation prompts ("I liked the part where...", "Your voice really came through when...", "I'm curious about..."). This is the culmination of the authentic voice theme—students share the voices they've developed while remaining the author and director of their AI-assisted creative work. The lesson models how creative communities support each other through appreciative listening and honoring the courage it takes to share.
+            </div>
+
+            <div class="standards-selector">
+                <label for="standards-dropdown">Select Standards Framework:</label>
+                <select id="standards-dropdown" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Texas TEKS -->
+            <div id="texas" class="standards-content">
+                <div class="standard-section">
+                    <h2>Texas Essential Knowledge and Skills (TEKS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 addresses English language arts standards for oral presentation, active listening, and sharing creative work with an audience.
+                    </div>
+                    
+                    <h3>English Language Arts - Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.1</div>
+                        <div class="standard-description">Engage in meaningful and respectful discourse by listening actively, responding appropriately, and adjusting communication based on the situation.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students engage in meaningful discourse through presentations and appreciative responses. Presenters share their creative work; audience members listen actively and respond with specific appreciation. The celebration format models respectful discourse focused on what works rather than critique.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.2</div>
+                        <div class="standard-description">Participate collaboratively in discussions, plan agendas with clear goals and deadlines, set time limits for speakers, and take notes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> The sharing day has clear structure: timed presentations, specific format (introduction, excerpt, reflection), and organized audience response. Students participate collaboratively by both presenting and serving as appreciative audience members.</div>
+                    </div>
+                    
+                    <h3>English Language Arts - Composition</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.10</div>
+                        <div class="standard-description">Compose literary texts such as personal narratives, fiction, and poetry using genre characteristics and craft.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present the literary texts they composed throughout the course—short stories, novellas, plays, poetry collections. The sharing day celebrates the genre characteristics and craft decisions students made in their creative work.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- California Standards -->
+            <div id="california" class="standards-content">
+                <div class="standard-section">
+                    <h2>California State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 addresses English language arts standards for oral presentation, active listening, and presenting creative work to an audience.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence, conveying a clear and distinct perspective.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present their creative work and reflection on their process, conveying their distinct perspective and voice. The excerpt they choose and the reflection they share communicate what they learned through human-AI collaboration.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.6</div>
+                        <div class="standard-description">Adapt speech to a variety of contexts and tasks, demonstrating command of formal English when indicated or appropriate.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students adapt their presentation to the sharing context—introducing work briefly, selecting an appropriate excerpt, and reflecting on their process for a peer audience. The format requires adapting creative content for oral presentation.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students participate in collaborative appreciation after each presentation. The discussion is structured around specific prompts ("I liked the part where...", "Your voice really came through when...") that model supportive creative community norms.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Florida Standards -->
+            <div id="florida" class="standards-content">
+                <div class="standard-section">
+                    <h2>Florida B.E.S.T. Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 addresses English language arts standards for oral communication, presentation, and active listening.
+                    </div>
+                    
+                    <h3>Communication</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.C.2.1</div>
+                        <div class="standard-description">Present information orally, with a logical organization, coherent focus, and credible evidence, while employing effective rhetorical devices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present their creative work with logical organization (introduction, excerpt, reflection). The excerpt provides "evidence" of their voice and craft; the reflection demonstrates coherent focus on their learning through the creative process.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.C.1.5</div>
+                        <div class="standard-description">Improve writing by considering feedback from adults, peers, and/or online editing tools.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> While the sharing day focuses on appreciation rather than critique, students have improved their writing throughout the project by considering feedback from Alia. The presentations celebrate the results of that iterative improvement process.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New York Standards -->
+            <div id="newyork" class="standards-content">
+                <div class="standard-section">
+                    <h2>New York State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 addresses English language arts standards for speaking, listening, and presenting creative work.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12SL4</div>
+                        <div class="standard-description">Present claims, findings, and supporting evidence clearly, concisely, and logically; organization, development, substance, and style are appropriate to task, purpose, and audience.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present their creative work with clear organization (three-part format), development appropriate to the time allotted, and style appropriate to the celebration purpose. The audience is peers who will offer appreciation.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> The appreciation format requires students to build on what they heard—noticing specific elements, articulating what resonated, and expressing genuine responses. This is collaborative discussion focused on celebration.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pennsylvania Standards -->
+            <div id="pennsylvania" class="standards-content">
+                <div class="standard-section">
+                    <h2>Pennsylvania Academic Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 addresses speaking and listening standards for oral presentation and collaborative response.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.11-12.A</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students participate in structured collaborative appreciation. Presenters share work; audience members offer specific, supportive responses. The format models effective collaborative discussion norms.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.11-12.D</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present their creative work (findings of their semester-long project) with clear organization, concise delivery within time limits, and logical flow from introduction to excerpt to reflection.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illinois Standards -->
+            <div id="illinois" class="standards-content">
+                <div class="standard-section">
+                    <h2>Illinois Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 addresses English language arts standards for oral presentation and collaborative listening.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12.SL.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present their creative work with clear structure (introduction, excerpt, reflection), concise delivery within time constraints, and logical organization that helps the audience understand and appreciate their work.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12.SL.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> The appreciation portion after each presentation is collaborative discussion. Students practice initiating responses with specific observations and participating in a supportive creative community.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ohio Standards -->
+            <div id="ohio" class="standards-content">
+                <div class="standard-section">
+                    <h2>Ohio's Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 addresses English language arts standards for speaking, listening, and presenting creative work.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present their creative work and process reflection with clear organization, within time constraints (concisely), and with logical flow that helps peers appreciate their voice and choices.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students participate collaboratively as both presenters and appreciative audience members. The structured appreciation format teaches effective collaborative response to creative work.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Georgia Standards -->
+            <div id="georgia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Georgia Standards of Excellence</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 addresses English language arts standards for oral presentation and collaborative listening.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12SL4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically such that listeners can follow the line of reasoning.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present their creative work with clear organization that listeners can follow: introduction (context), excerpt (evidence of voice), reflection (learning). The three-part structure creates a logical progression.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> The sharing day is structured collaborative discussion. Students take turns presenting and responding, building a supportive creative community through specific, appreciative feedback.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- North Carolina Standards -->
+            <div id="northcarolina" class="standards-content">
+                <div class="standard-section">
+                    <h2>North Carolina Standard Course of Study</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 addresses English language arts standards for speaking, listening, and presenting creative work.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present their creative work as the "findings" of their semester-long project. The excerpt serves as evidence of their voice; the reflection articulates what they discovered through the process.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students participate in structured appreciation after each presentation, practicing collaborative discussion skills in a celebratory context focused on what works.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Michigan Standards -->
+            <div id="michigan" class="standards-content">
+                <div class="standard-section">
+                    <h2>Michigan Merit Curriculum Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 addresses English language arts standards for oral presentation and collaborative listening.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present their creative work with clear structure, within time limits (concisely), and with logical organization from introduction through excerpt to reflection.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> The appreciation format requires collaborative participation—listening actively, formulating specific responses, and contributing to a supportive creative community.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virginia Standards -->
+            <div id="virginia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Virginia Standards of Learning</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 addresses English standards for oral presentation and collaborative communication.
+                    </div>
+                    
+                    <h3>Communication</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.1</div>
+                        <div class="standard-description">The student will make planned oral presentations independently and in small groups.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students make planned oral presentations of their creative work. The three-part format (introduction, excerpt, reflection) requires planning, and optional preparation supports students in organizing their presentations.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.1.a</div>
+                        <div class="standard-description">Gather and organize evidence to support a position.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students gather evidence (selecting an excerpt) to support their presentation. The excerpt they choose demonstrates their voice and craft—evidence of what they developed through the creative process.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Washington Standards -->
+            <div id="washington" class="standards-content">
+                <div class="standard-section">
+                    <h2>Washington State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 addresses English language arts standards for speaking, listening, and presenting creative work.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence, conveying a clear and distinct perspective.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present their creative work, conveying their distinct voice and perspective. The excerpt demonstrates their individual approach; the reflection articulates their personal learning through the process.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students participate in collaborative appreciation, offering specific observations about what resonated in classmates' work. The structured prompts support effective collaborative response.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mississippi Standards -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 addresses English language arts standards for oral presentation and collaborative listening.
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present their creative work as findings from their semester-long project. Clear organization, time management (concise), and logical structure help peers appreciate the work.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> The sharing day format structures collaborative discussion around appreciation. Students practice both presenting their own work and responding supportively to others.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Core Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 strongly aligns with speaking and listening standards for presentation, collaborative discussion, and adapting communication to context.
+                    </div>
+                    
+                    <h3>Speaking and Listening Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence, conveying a clear and distinct perspective, such that listeners can follow the line of reasoning and the organization, development, substance, and style are appropriate to purpose, audience, and task.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Central to the lesson. Students present their creative work (findings) with clear organization (introduction, excerpt, reflection), distinct perspective (their unique voice), and style appropriate to celebration purpose and peer audience. The structure ensures listeners can follow.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.6</div>
+                        <div class="standard-description">Adapt speech to a variety of contexts and tasks, demonstrating command of formal English when indicated or appropriate.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students adapt their creative work for oral presentation—selecting an excerpt that works when read aloud, adjusting their delivery for the classroom context, and modulating between reading their work and speaking their reflection.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners on grades 11-12 topics, texts, and issues, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> The appreciation format is collaborative discussion. Students build on what they heard ("I liked the part where..."), express their responses clearly, and participate in creating a supportive creative community. The texts discussed are student creative works.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.C</div>
+                        <div class="standard-description">Propel conversations by posing and responding to questions that probe reasoning and evidence; ensure a hearing for a full range of positions on a topic or issue; clarify, verify, or challenge ideas and conclusions; and promote divergent and creative perspectives.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> While focused on appreciation rather than challenge, students propel conversation by responding to presentations with specific observations and curious questions ("I'm curious about..."). The format ensures a hearing for each presenter's creative perspective.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.3</div>
+                        <div class="standard-description">Evaluate a speaker's point of view, reasoning, and use of evidence and rhetoric, assessing the stance, premises, links among ideas, word choice, points of emphasis, and tone used.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> While the format is appreciative rather than evaluative, audience members implicitly assess what resonates—noticing effective word choice ("Your voice really came through when..."), compelling moments, and strong craft decisions. Appreciation requires evaluation of what works.</div>
+                    </div>
+                    
+                    <h3>Writing Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.3</div>
+                        <div class="standard-description">Write narratives to develop real or imagined experiences or events using effective technique, well-chosen details, and well-structured event sequences.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present narrative work they've developed throughout the course. The sharing day celebrates their use of effective technique, well-chosen details, and structured storytelling in their creative literary works.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 aligns with ISTE standards for creative communication, publishing/presenting work, and digital citizenship through sharing technology-assisted creative work.
+                    </div>
+                    
+                    <h3>6. Creative Communicator</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.a</div>
+                        <div class="standard-description">Students choose the appropriate platforms and tools for meeting the desired objectives of their creation or communication.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present work created through AI collaboration. Their reflection portion addresses how they chose to use AI as a tool—what worked, what didn't, and how their approach evolved. The presentation itself is the culmination of appropriate tool use.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.b</div>
+                        <div class="standard-description">Students create original works or responsibly repurpose or remix digital resources into new creations.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present original creative works developed through human-AI collaboration. The works represent responsible use of AI resources—maintaining authentic voice while leveraging AI capabilities for drafting and revision.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.d</div>
+                        <div class="standard-description">Students publish or present content that customizes the message and medium for their intended audiences.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Central to the lesson. Students present their creative work, customizing what they share (choosing an excerpt) and how they present it (introduction, reading, reflection) for their peer audience.</div>
+                    </div>
+                    
+                    <h3>7. Global Collaborator</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.7.c</div>
+                        <div class="standard-description">Students contribute constructively to project teams, assuming various roles and responsibilities to work effectively toward a common goal.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students contribute constructively in two roles: as presenters sharing their work, and as audience members offering appreciation. Both roles support the common goal of celebrating creative achievement and building supportive community.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 aligns with CSTA standards addressing communication about computational artifacts and impacts of computing on creative practices.
+                    </div>
+                    
+                    <h3>Impacts of Computing (IC)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> The reflection portion of each presentation addresses how AI impacted the student's creative practice. Students articulate what they learned about human-AI collaboration—a direct evaluation of computing's impact on personal creative practices.</div>
+                    </div>
+                    
+                    <h3>Collaborating Around Computing (CC)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-AP-22</div>
+                        <div class="standard-description">Design and develop computational artifacts working in team roles using collaborative tools.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present artifacts (creative works) developed through collaboration with AI. The presentation celebrates the result of that human-AI teamwork and shares what students learned about collaborative tool use.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.6 aligns with C3 Framework standards for communicating conclusions and presenting findings.
+                    </div>
+                    
+                    <h3>Dimension 4: Communicating Conclusions</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.3.9-12</div>
+                        <div class="standard-description">Present adaptations of arguments and explanations that feature evocative ideas and perspectives on issues and topics to reach a range of audiences and venues outside the classroom.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students present their creative work—which throughout the course has explored AI-related themes and questions—to their classroom audience. The presentations adapt creative insights for oral delivery and peer appreciation.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.2.9-12</div>
+                        <div class="standard-description">Construct explanations using sound reasoning, correct sequence, examples, and details with relevant information and data.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> The reflection portion requires students to construct brief explanations of what they learned—using reasoning, examples from their process, and relevant details about their collaboration with AI.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.6.9-12</div>
+                        <div class="standard-description">Use disciplinary and interdisciplinary lenses to understand the characteristics and causes of local, regional, and global problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.6 Alignment:</strong> Students have used creative/literary lenses to explore AI-related questions throughout the course. The presentations share how creative expression illuminates understanding of human-AI relationships and technological change.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+    
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
